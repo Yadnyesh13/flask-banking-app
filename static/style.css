@@ -1,0 +1,166 @@
+/* Global Reset */
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #2c3e50;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container width control */
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Headings */
+h2 {
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.navbar-text {
+    font-size: 0.95rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffeb3b;
+}
+
+/* Form Styling */
+form {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.08);
+}
+
+label {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+input.form-control {
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s ease;
+}
+
+input.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+/* Buttons */
+.btn {
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+/* Alerts */
+.alert {
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+/* Table Styling */
+.table {
+    background-color: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.table th {
+    background-color: #007bff;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+}
+
+.table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .form-label, .col-form-label {
+        font-size: 0.95rem;
+    }
+
+    .btn {
+        font-size: 0.95rem;
+    }
+}
+/* Trail Purpose  */
+
+.notice-bar {
+  width: 100%;
+  overflow: hidden;
+  background-color: #003d80;
+  color: rgb(255, 255, 255);
+  padding: 10px 0;
+  font-weight: 500;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.notice-text {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: scroll-left 25s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+

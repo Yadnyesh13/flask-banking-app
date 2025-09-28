@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-center mb-4">Employee Signup</h2>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="POST" class="shadow p-4 rounded bg-white">
+  <div class="mb-3">
+    <label class="form-label">Emp Code</label>
+    <input type="text" name="emp_code" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Emp Branch No</label>
+    <input type="text" name="branch_no" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Emp Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Emp Contact No</label>
+    <input type="text" name="contact" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input type="password" name="password" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">Signup</button>
+</form>
+{% endblock %}

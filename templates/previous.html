@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Previous Submissions</h2>
+
+  {% if data %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped bg-white shadow-sm">
+      <thead class="table-primary">
+        <tr>
+          <th>Name</th>
+          <th>Branch Code</th>
+          <th>Account Head</th>
+          <th>Account Number</th>
+          <th>Date</th>
+          <th>Mobile</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr>
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>{{ row[4] }}</td>
+          <td>{{ row[5] }}</td>
+          <td>{{ row[6] }}</td>
+          <td>
+            <a href="/delete/{{ row[0] }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+            <button class="btn btn-sm btn-warning" data-bs-toggle="collapse" data-bs-target="#editForm{{ row[0] }}">Edit</button>
+          </td>
+        </tr>
+
+        <!-- Inline Edit Form -->
+        <tr class="collapse" id="editForm{{ row[0] }}">
+          <td colspan="7">
+            <form method="POST" action="/edit/{{ row[0] }}">
+              <div class="row g-2">
+                <div class="col"><input type="text" name="name" value="{{ row[1] }}" class="form-control" required></div>
+                <div class="col"><input type="text" name="account_head" value="{{ row[3] }}" class="form-control" required></div>
+                <div class="col"><input type="text" name="account_number" value="{{ row[4] }}" class="form-control" required></div>
+                <div class="col"><input type="text" name="mobile" value="{{ row[6] }}" class="form-control" required></div>
+                <div class="col"><button type="submit" class="btn btn-success btn-sm">Save</button></div>
+              </div>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-info text-center">No data found.</div>
+  {% endif %}
+</div>
+{% endblock %}

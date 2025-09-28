@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-center mb-4">Enter Account Details</h2>
+<h3 class="text-center mb-4">सूचना (कर्मचारी): यह पोर्टल केवल ATM डेटा स्टोर करने के लिए है|</h3>
+
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+{% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+<form method="POST" class="shadow p-4 rounded bg-white">
+  {% for label, name, type in [
+    ('Name:', 'name', 'text'),
+    ('Branch Code:', 'branch_code', 'text'),
+    ('Account Head (21 or 23):', 'account_head', 'text'),
+    ('Account Number:', 'account_number', 'text'),
+    ('Date:', 'date', 'date'),
+    ('Mobile No:', 'mobile', 'text')
+  ] %}
+  <div class="row mb-3">
+    <label class="col-sm-4 col-form-label">{{ label }}</label>
+    <div class="col-sm-8">
+      <input type="{{ type }}" name="{{ name }}" class="form-control" required>
+    </div>
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary w-100">Submit</button>
+</form>
+{% endblock %}
